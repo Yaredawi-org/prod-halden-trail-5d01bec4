@@ -3,16 +3,24 @@
   "version": "v1",
   "language": "python",
   "rationale": "Python offers rapid development, rich libraries for webhook handling, and clear, maintainable code\u2014ideal for encoding policy rules that change weekly. pytest provides fast, expressive unit tests to verify each refund rule automatically, ensuring the team can stop manual checks while keeping updates deployable without a formal project.",
-  "build_command": null,
+  "build_command": [
+    "/usr/bin/python3",
+    "-m",
+    "py_compile",
+    "src/app.py"
+  ],
   "run_command": [
     "/usr/bin/python3",
-    "-u",
-    "app.py"
+    "src/app.py"
   ],
-  "test_language": "pytest",
+  "test_language": "python",
   "test_command": [
-    "pytest",
-    "-q"
+    "/usr/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests"
   ],
   "protocol": "stdio_jsonrpc_v1"
 }
